@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gaze Guard – Lower Your Gaze, Guard Your Heart</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f8f3e6;--card:#fffdf7;--ink:#173a2d;--mut:#5e7468;--em:#0f5b43;--em2:#1c7d5c;--gold:#b8923a;--line:#e6dcc2;--sh:0 6px 22px rgba(15,91,67,.10);--pat:rgba(15,91,67,.06);--on:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#071a14;--card:#0d2a21;--ink:#f1ead7;--mut:#9db5a8;--em:#2fb88a;--em2:#43d1a0;--gold:#d9b25a;--line:#1c4436;--sh:0 6px 22px rgba(0,0,0,.35);--pat:rgba(217,178,90,.07);--on:#06281d}}
+:root[data-theme="dark"]{--bg:#071a14;--card:#0d2a21;--ink:#f1ead7;--mut:#9db5a8;--em:#2fb88a;--em2:#43d1a0;--gold:#d9b25a;--line:#1c4436;--sh:0 6px 22px rgba(0,0,0,.35);--pat:rgba(217,178,90,.07);--on:#06281d}
+*{box-sizing:border-box;margin:0}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font-family:Inter,system-ui,sans-serif;background-color:var(--bg);color:var(--ink);min-height:100vh;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='%23888' stroke-opacity='.18' stroke-width='1'%3E%3Cpath d='M40 6l8 22 22-8-8 22 22 8-22 8 8 22-22-8-8 22-8-22-22 8 8-22-22-8 22-8-8-22 22 8z'/%3E%3C/g%3E%3C/svg%3E")}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 96px}
+h1,h2,h3{font-weight:700}.ar{font-family:Amiri,serif;direction:rtl;line-height:2;font-size:1.5rem}
+.bn{font-size:.85rem;color:var(--mut)}
+.hero{background:linear-gradient(135deg,#0b4733,#14724f);color:#fbf5e2;border-radius:24px;padding:20px;box-shadow:var(--sh);position:relative;overflow:hidden}
+.hero small{opacity:.8}.hero h1{font-size:1.5rem;margin:2px 0}
+.hero .amana{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.25);font-family:Amiri,serif;font-size:1.05rem;line-height:1.5}
+.hero .amana span{display:block;font-family:Inter;font-size:.8rem;opacity:.85;margin-top:4px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--sh);margin-top:14px;animation:up .4s ease both}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
+.stat{text-align:center}.stat b{display:block;font-size:1.7rem;color:var(--em)}.stat span{font-size:.75rem;color:var(--mut)}
+.btn{border:0;border-radius:12px;padding:10px 14px;font:600 .9rem Inter;cursor:pointer;background:var(--em);color:var(--on);transition:transform .15s,opacity .2s}
+.btn:active{transform:scale(.95)}.btn.ghost{background:transparent;color:var(--em);border:1px solid var(--line)}.btn.red{background:#b3402f;color:#fff}
+.ic{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:1.2rem;color:var(--em);cursor:pointer;transition:transform .15s}.ic:active{transform:scale(.88)}
+.ctr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px dashed var(--line)}.ctr:last-child{border:0}
+.ctr .n{font-size:1.4rem;font-weight:700;min-width:36px;text-align:center}
+.ctr p{font-size:.92rem;font-weight:600}
+.chk{display:flex;gap:12px;align-items:center;padding:11px 8px;border-radius:12px;cursor:pointer;font-size:.93rem}
+.chk:hover{background:var(--bg)}.box{width:24px;height:24px;border-radius:8px;border:2px solid var(--em);display:grid;place-items:center;color:var(--on);flex:none;transition:.2s}
+.chk.on .box{background:var(--em)}.chk.on span{text-decoration:line-through;opacity:.65}
+textarea,input[type=number],input[type=time],input[type=date]{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px;font:inherit}
+label.q{display:block;font-weight:600;font-size:.88rem;margin:12px 0 6px}
+.cal{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.day{aspect-ratio:1;border-radius:14px;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center;font-weight:700;cursor:pointer;position:relative;color:var(--ink)}
+.day.c{background:var(--em);color:var(--on)}.day.p{background:var(--gold);color:#2b2208}.day.f{opacity:.4;cursor:not-allowed}
+.day.t{outline:3px solid var(--gold);outline-offset:2px}.day.s{box-shadow:0 0 0 3px var(--em2)}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+.tabs div{display:flex;max-width:760px;width:100%}.tabs button{flex:1;background:none;border:0;color:var(--mut);font:600 .68rem Inter;padding:6px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tabs button i{font-style:normal;font-size:1.2rem}.tabs button.on{color:var(--em)}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--em),var(--gold));transition:width .6s}
+.note{background:rgba(184,146,58,.13);border:1px solid var(--gold);border-radius:14px;padding:10px 12px;font-size:.85rem;margin-top:10px}
+.ring{position:relative;width:110px;height:110px;flex:none}.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:1.4rem;color:var(--em)}
+.row{display:flex;gap:12px;align-items:center}.sp{flex:1}
+table{width:100%;border-collapse:collapse;font-size:.85rem}td,th{padding:7px 4px;text-align:left;border-bottom:1px solid var(--line)}
+.sw{display:flex;align-items:center;justify-content:space-between;padding:10px 0}
+.ref{font-size:.78rem;color:var(--gold);font-weight:600}
+.rep{--mut:#5e7468;--gold:#9a7424;--ink:#173a2d;--em:#0f5b43;--line:#e6dcc2;--card:#fffdf7;background:#fffdf7;color:#173a2d;padding:22px}
+.rep h2{color:#0f5b43;font-size:1.3rem}.rep h3{margin:16px 0 6px;color:#0f5b43}.rep .jb{white-space:pre-wrap;font-size:.88rem;margin-bottom:8px}
+@media print{.tabs,.noprint{display:none!important}body{background:#fff!important;background-image:none!important}.wrap{padding:0}.card{box-shadow:none!important;animation:none!important;margin:0!important;border:0!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<nav class="tabs"><div id="tabs"></div></nav>
+<script>
+const $=s=>document.querySelector(s);
+const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const add=(k,n)=>{const d=new Date(k+'T00:00:00');d.setDate(d.getDate()+n);return dk(d)};
+const diff=(a,b)=>Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/864e5);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TODAY=dk(new Date());
+let S=Object.assign({start:TODAY,goalC:3,goalK:6,theme:'',remind:false,time:'21:00'},ld('gg_s',{}));
+let D=ld('gg_d',{}),sel=TODAY,tab='today',panel='',rep=0,incJ=0,incC=1;
+const save=()=>{sv('gg_s',S);sv('gg_d',D)};
+const blank=()=>({c:[0,0,0,0],k:[0,0,0,0,0,0,0].slice(0,6),j:['','','','']});
+const rec=k=>D[k]||blank();
+const ens=k=>D[k]||(D[k]=blank());
+if(S.theme)document.documentElement.dataset.theme=S.theme;
+const CT=[['Accidental glances','অনিচ্ছাকৃতভাবে চোখে পড়েছে।','No shame — a sudden glance is not a sin.'],['Intentional repeated glances','ইচ্ছাকৃতভাবে আবার তাকিয়েছি।','Notice it, make tawbah, and begin again.'],['Successful gaze control','দৃষ্টি ফিরিয়ে নিয়েছি।','Every turn-away counts.'],['Resisted temptations','নিজেকে হারাম দৃষ্টি থেকে বিরত রেখেছি।','Allah sees your striving.']];
+const CK=['I lowered my gaze today.','I avoided inappropriate content on social media.','I maintained my five daily prayers.','I avoided unnecessary staring.','I made sincere Istighfar.','I reflected on my behavior before sleeping.'];
+const JQ=['What triggered my temptation today?','Where did I struggle?','What did I do well?','What can I improve tomorrow?'];
+const Q=[
+{ar:'قُل لِّلْمُؤْمِنِينَ يَغُضُّوا مِنْ أَبْصَارِهِمْ وَيَحْفَظُوا فُرُوجَهُمْ ۚ ذَٰلِكَ أَزْكَىٰ لَهُمْ ۗ إِنَّ اللَّهَ خَبِيرٌ بِمَا يَصْنَعُونَ',en:'Tell the believing men to lower their gaze and guard their chastity. That is purer for them. Indeed, Allah is All-Aware of what they do.',bn:'মুমিন পুরুষদের বলো, তারা যেন তাদের দৃষ্টি অবনত রাখে এবং লজ্জাস্থানের হেফাজত করে। এটাই তাদের জন্য অধিক পবিত্র। তারা যা করে আল্লাহ সে বিষয়ে অবহিত।',ref:'Qur’an, An-Nur 24:30 (verse 31 gives the same command to believing women)'},
+{ar:'يَعْلَمُ خَائِنَةَ الْأَعْيُنِ وَمَا تُخْفِي الصُّدُورُ',en:'He knows the stealthy glances of the eyes and what the hearts conceal.',bn:'চোখের খিয়ানত এবং অন্তরের গোপন বিষয় তিনি জানেন।',ref:'Qur’an, Ghafir 40:19'},
+{en:'“O Ali, do not follow a glance with another glance. The first is for you, but the second is not.”',bn:'“হে আলী, একবার দেখার পর আবার দেখো না। প্রথম দৃষ্টি তোমার জন্য, কিন্তু দ্বিতীয়টি নয়।”',ref:'Abu Dawud 2149; Tirmidhi 2777 (hasan)'},
+{ar:'قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ',en:'Say: “O My servants who have transgressed against themselves, do not despair of the mercy of Allah.”',bn:'বলো, “হে আমার বান্দারা, যারা নিজেদের উপর বাড়াবাড়ি করেছ, আল্লাহর রহমত থেকে নিরাশ হয়ো না।”',ref:'Qur’an, Az-Zumar 39:53'},
+{en:'Jarir ibn Abdullah (may Allah be pleased with him) said: I asked the Messenger of Allah ﷺ about a sudden glance, and he commanded me to turn my gaze away.',bn:'জারীর (রা.) বলেন: আমি রাসূলুল্লাহ ﷺ-কে হঠাৎ দৃষ্টি পড়ে যাওয়া সম্পর্কে জিজ্ঞেস করলাম, তিনি আমাকে দৃষ্টি ফিরিয়ে নিতে আদেশ করলেন।',ref:'Sahih Muslim 2159'}];
+const qod=()=>Q[Math.floor(new Date(TODAY+'T00:00:00')/864e5)%Q.length];
+function prog(k){const r=D[k];if(!r)return 0;const a=Math.min(r.k.filter(Boolean).length/S.goalK,1),b=Math.min(r.c[2]/S.goalC,1);return(a+b)/2}
+const st=k=>{const p=prog(k);return p>=.8?'c':p>0?'p':''};
+function streaks(){let cur=0,best=0,run=0;const keys=Object.keys(D).sort();if(!keys.length)return{cur:0,best:0};
+const f=keys[0];for(let k=f;k<=TODAY;k=add(k,1)){if(prog(k)>=.5){run++;best=Math.max(best,run)}else if(k!==TODAY)run=0}
+let k=TODAY;if(prog(k)<.5)k=add(k,-1);while(k>=f&&prog(k)>=.5){cur++;k=add(k,-1)}return{cur,best}}
+const tracked=()=>Object.keys(D).filter(k=>prog(k)>0||D[k].c.some(Boolean)).length;
+const sum=(i)=>Object.values(D).reduce((a,r)=>a+r.c[i],0);
+const dstr=k=>new Date(k+'T00:00:00').toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+const ring=(p,sz=110)=>`<div class="ring"><svg width="${sz}" height="${sz}" viewBox="0 0 110 110"><circle cx="55" cy="55" r="47" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="55" cy="55" r="47" fill="none" stroke="var(--gold)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${295.3*p} 296" transform="rotate(-90 55 55)" style="transition:stroke-dasharray .6s"/></svg><b>${Math.round(p*100)}%</b></div>`;
+function bars(keys,lab){const w=keys.length,bw=100/w;return`<svg viewBox="0 0 100 52" style="width:100%"><line x1="0" x2="100" y1="40" y2="40" stroke="var(--line)" stroke-width=".4"/>${keys.map((k,i)=>{const h=prog(k)*36,x=i*bw+bw*.18;return`<rect x="${x}" y="${40-h}" width="${bw*.64}" height="${Math.max(h,.6)}" rx="1.2" fill="${prog(k)>=.8?'var(--em)':'var(--gold)'}"><title>${k}: ${Math.round(prog(k)*100)}%</title></rect>${lab(k,i)?`<text x="${x+bw*.32}" y="47" font-size="3.2" text-anchor="middle" fill="var(--mut)">${lab(k,i)}</text>`:''}`}).join('')}</svg>`}
+const rng=(end,n)=>Array.from({length:n},(_,i)=>add(end,i-n+1));
+function wk(end){const ks=rng(end,7),r=ks.map(k=>rec(k));return{p:ks.reduce((a,k)=>a+prog(k),0)/7,s:r.reduce((a,x)=>a+x.c[2],0),i:r.reduce((a,x)=>a+x.c[1],0),d:ks.filter(k=>prog(k)>0).length}}
+const ICON={today:'☪',cal:'▦',stats:'▤',ins:'❖',set:'⚙'};
+function render(){
+$('#tabs').innerHTML=[['today','Today'],['cal','30 Days'],['stats','Stats'],['ins','Inspire'],['set','Settings']].map(t=>`<button class="${tab==t[0]?'on':''}" onclick="go('${t[0]}')"><i>${ICON[t[0]]}</i>${t[1]}</button>`).join('');
+document.querySelector('.tabs').style.display=rep?'none':'flex';
+$('#app').innerHTML=rep?vRep():({today:vToday,cal:vCal,stats:vStats,ins:vIns,set:vSet})[tab]()}
+function go(t){tab=t;panel='';render();scrollTo(0,0)}
+function hero(){return`<div class="hero"><div class="top"><div><small>${dstr(TODAY)}</small><h1>Assalamu Alaikum</h1><div class="bn" style="color:#e8dfc3">আসসালামু আলাইকুম</div></div><button class="ic" onclick="theme()" title="Toggle theme">◐</button></div><div class="amana">Your eyes are a trust from Allah. Protect them, one glance at a time.<span>তোমার চোখ আল্লাহর দেওয়া আমানত। প্রতিটি দৃষ্টিতে সেই আমানতের হেফাজত করো।</span></div></div>`}
+function vToday(){const r=rec(sel),s=streaks(),p=prog(sel),done=Object.keys(D).length&&rng(S.start,0),n=Math.min(30,Math.max(0,diff(S.start,TODAY)+1)),cd=Array.from({length:30},(_,i)=>st(add(S.start,i))=='c').filter(Boolean).length,q=qod();
+const past=sel!==TODAY;
+return hero()+`<div class="card"><div class="row">${ring(p)}<div class="sp"><h3>${past?dstr(sel):'Today’s progress'}</h3><p class="bn" style="margin:4px 0 10px">Goal: ${S.goalK} checklist items · ${S.goalC} successful gaze controls</p><button class="btn" onclick="rep=1;render();scrollTo(0,0)">📄 Share day as PDF</button> ${past?`<button class="btn ghost" onclick="pick('${TODAY}')">Back to today</button>`:''}</div></div>
+<div class="grid g3" style="margin-top:14px"><div class="stat"><b>🔥 ${s.cur}</b><span>Day streak</span></div><div class="stat"><b>${cd}/30</b><span>Challenge days done</span></div><div class="stat"><b>${s.best}</b><span>Longest streak</span></div></div>
+<div class="bar" style="margin-top:12px"><i style="width:${cd/30*100}%"></i></div></div>
+<div class="card"><h3>Daily Gaze Tracker</h3><div class="note">Seeing something by accident is not the same as looking again. Progress over perfection — Allah loves those who turn back to Him.</div>
+${CT.map((c,i)=>`<div class="ctr"><div><p>${c[0]}</p><div class="bn">${c[1]}</div><div class="bn" style="font-style:italic">${c[2]}</div></div><div class="row"><button class="ic" onclick="inc(${i},-1)" aria-label="minus">−</button><div class="n">${r.c[i]}</div><button class="ic" onclick="inc(${i},1)" aria-label="plus">+</button></div></div>`).join('')}</div>
+<div class="card"><h3>Daily Checklist</h3>${CK.map((c,i)=>`<div class="chk ${r.k[i]?'on':''}" onclick="tog(${i})"><div class="box">${r.k[i]?'✓':''}</div><span>${c}</span></div>`).join('')}</div>
+<div class="card"><div class="row"><h3 class="sp">Reflection Journal</h3><span class="bn" id="saved">Saved on this device</span></div>${JQ.map((q,i)=>`<label class="q">${q}</label><textarea rows="3" oninput="jr(${i},this.value)">${esc(r.j[i])}</textarea>`).join('')}<p class="bn" style="margin-top:10px">🔒 Entries never leave your device.</p></div>
+<div class="card" style="text-align:center"><div class="ref">Quote of the day</div>${q.ar?`<div class="ar">${q.ar}</div>`:''}<p style="margin:6px 0">${q.en}</p><p class="bn">${q.bn}</p><div class="ref" style="margin-top:8px">${q.ref}</div></div>`}
+function inc(i,d){const r=ens(sel);r.c[i]=Math.max(0,r.c[i]+d);save();render()}
+function tog(i){const r=ens(sel);r.k[i]=r.k[i]?0:1;save();render()}
+let jt;function jr(i,v){ens(sel).j[i]=v;save();const e=$('#saved');if(e){e.textContent='Saved ✓'}}
+function pick(k){if(k>TODAY)return;sel=k;tab='today';render();scrollTo(0,0)}
+function theme(){const dark=document.documentElement.dataset.theme?document.documentElement.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;S.theme=dark?'light':'dark';document.documentElement.dataset.theme=S.theme;save();render()}
+function vCal(){const n=diff(S.start,TODAY)+1,cd=[...Array(30).keys()].filter(i=>st(add(S.start,i))=='c').length,pd=[...Array(30).keys()].filter(i=>st(add(S.start,i))=='p').length;
+return`<div class="card"><h3>30-Day Challenge</h3><p class="bn" style="margin:4px 0 12px">Started ${dstr(S.start)} · ${n>30?'Challenge complete — keep going!':n>0?'Day '+n+' of 30':'Starts soon'}</p>
+<div class="bar"><i style="width:${(cd+pd*.5)/30*100}%"></i></div><p class="bn" style="margin:6px 0 14px">${cd} completed · ${pd} partial</p>
+<div class="cal">${[...Array(30).keys()].map(i=>{const k=add(S.start,i),fut=k>TODAY;return`<button class="day ${fut?'f':st(k)} ${k==TODAY?'t':''} ${k==sel?'s':''}" onclick="pick('${k}')" ${fut?'disabled':''}>${i+1}</button>`}).join('')}</div>
+<div class="row bn" style="margin-top:14px;gap:16px;flex-wrap:wrap"><span>🟩 Completed</span><span>🟨 Partial</span><span>⬜ No record</span><span>◯ Today</span></div>
+<p class="bn" style="margin-top:10px">Tap any past day to view or edit its record. Records are never reset when a new day begins.</p></div>`}
+function vStats(){const a=wk(TODAY),b=wk(add(TODAY,-7)),s=streaks(),m=rng(TODAY,30),w=rng(TODAY,7);
+const cmp=(l,x,y,f=v=>v)=>`<tr><td>${l}</td><td>${f(x)}</td><td>${f(y)}</td></tr>`;
+return`<div class="card"><h3>Overview</h3><div class="grid g2" style="margin-top:12px"><div class="stat"><b>${tracked()}</b><span>Days tracked</span></div><div class="stat"><b>${s.cur} / ${s.best}</b><span>Current / longest streak</span></div><div class="stat"><b>${sum(1)}</b><span>Intentional repeated glances</span></div><div class="stat"><b>${sum(2)}</b><span>Successful gaze controls</span></div></div></div>
+<div class="card"><h3>This week</h3>${bars(w,k=>new Date(k+'T00:00:00').toLocaleDateString(undefined,{weekday:'short'}))}</div>
+<div class="card"><h3>Last 30 days</h3>${bars(m,(k,i)=>i%5==0?k.slice(5):'')}</div>
+<div class="card"><h3>This week vs last week</h3><table><tr><th></th><th>This week</th><th>Last week</th></tr>${cmp('Avg. progress',a.p,b.p,v=>Math.round(v*100)+'%')}${cmp('Days tracked',a.d,b.d)}${cmp('Gaze controls',a.s,b.s)}${cmp('Intentional glances',a.i,b.i)}</table><p class="bn" style="margin-top:10px">${a.p>b.p?'Alhamdulillah — you’re improving. Keep going.':a.p==b.p?'Steady. Consistency is a strength.':'A slower week happens. Make tawbah and begin again — the door is open.'}</p></div>`}
+function vIns(){return`<div class="card" style="text-align:center"><div class="ref">Qur’an · An-Nur 24:30–31</div><div class="ar">${Q[0].ar}</div><p>${Q[0].en}</p><p class="bn">${Q[0].bn}</p><p class="bn" style="margin-top:8px">Verse 31 repeats this command for believing women, followed by guarding chastity and modesty.</p></div>
+${Q.slice(1).map(q=>`<div class="card" style="text-align:center">${q.ar?`<div class="ar">${q.ar}</div>`:''}<p>${q.en}</p><p class="bn" style="margin:6px 0">${q.bn}</p><div class="ref">${q.ref}</div></div>`).join('')}
+<div class="card" style="text-align:center"><div class="ref">Daily Dua</div><div class="ar">يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَىٰ دِينِكَ</div><p><i>Ya muqallibal-qulub, thabbit qalbi ‘ala dinik.</i></p><p>O Turner of hearts, keep my heart firm upon Your religion.</p><p class="bn">হে অন্তরসমূহের পরিবর্তনকারী, আমার অন্তরকে তোমার দ্বীনের উপর অবিচল রাখো।</p><div class="ref" style="margin-top:8px">Tirmidhi 2140</div></div>`}
+function vSet(){return`<div class="card"><h3>Daily goals</h3><label class="q">Checklist items to complete (1–6)</label><input type="number" min="1" max="6" value="${S.goalK}" onchange="S.goalK=Math.min(6,Math.max(1,+this.value||6));save();render()"><label class="q">Successful gaze controls per day</label><input type="number" min="1" max="50" value="${S.goalC}" onchange="S.goalC=Math.min(50,Math.max(1,+this.value||3));save();render()"><label class="q">Challenge start date</label><input type="date" max="${TODAY}" value="${S.start}" onchange="if(this.value){S.start=this.value;save();render()}"></div>
+<div class="card"><h3>Reminder</h3><div class="sw"><span>Daily reminder notification</span><button class="btn ${S.remind?'':'ghost'}" onclick="rem()">${S.remind?'On':'Off'}</button></div><label class="q">Time</label><input type="time" value="${S.time}" onchange="S.time=this.value;save()"><p class="bn" style="margin-top:8px">Reminders show while this page is open and your browser allows notifications.</p></div>
+<div class="card"><h3>Your data</h3><p class="bn">Everything is stored only in this browser (localStorage). No account, no server.</p><div class="row" style="margin-top:12px"><button class="btn" onclick="panel=panel=='csv'?'':'csv';render()">Export CSV</button><button class="btn red" onclick="panel=panel=='rst'?'':'rst';render()">Reset data</button></div>
+${panel=='csv'?`<textarea id="csv" rows="8" readonly style="margin-top:12px">${esc(csv())}</textarea><div class="row" style="margin-top:8px"><button class="btn" onclick="cp()">Copy</button><button class="btn ghost" onclick="dl()">Download</button></div>`:''}
+${panel=='rst'?`<div class="note"><b>Erase all records, journals and settings?</b> This cannot be undone.<div class="row" style="margin-top:10px"><button class="btn red" onclick="wipe()">Yes, erase everything</button><button class="btn ghost" onclick="panel='';render()">Cancel</button></div></div>`:''}</div>`}
+function vRep(){const r=rec(sel),p=Math.round(prog(sel)*100),s={c:'Completed',p:'Partial','':'No record'}[st(sel)],tg=(l,v,f)=>`<div class="chk ${v?'on':''}" style="cursor:pointer" onclick="${f}"><div class="box">${v?'✓':''}</div><span>${l}</span></div>`;
+return`<div class="card noprint"><h3>Share day as PDF</h3><p class="bn" style="margin:6px 0">Choose what to include. Your journal is private, so it’s off by default.</p>${tg('Include gaze counters',incC,'incC=incC?0:1;render()')}${tg('Include journal entries',incJ,'incJ=incJ?0:1;render()')}<p class="bn" style="margin:8px 0">Then use this artifact’s <b>Export → PDF</b> to save or share the report below.</p><button class="btn ghost" onclick="rep=0;render()">← Back</button></div>
+<div class="card rep"><h2>Gaze Guard — Daily Report</h2><p>${dstr(sel)}</p><p class="bn">Status: <b>${s}</b> · Progress: <b>${p}%</b></p>
+${incC?`<h3>Gaze tracker</h3><table>${CT.map((c,i)=>`<tr><td>${c[0]}</td><td><b>${r.c[i]}</b></td></tr>`).join('')}</table>`:''}
+<h3>Checklist (${r.k.filter(Boolean).length}/6)</h3>${CK.map((c,i)=>`<p style="font-size:.9rem">${r.k[i]?'✓':'○'} ${c}</p>`).join('')}
+${incJ?`<h3>Reflection</h3>${JQ.map((q,i)=>`<p><b style="font-size:.85rem">${q}</b></p><div class="jb">${esc(r.j[i])||'—'}</div>`).join('')}`:''}
+<p class="bn" style="margin-top:18px;border-top:1px solid #e6dcc2;padding-top:10px">Your eyes are a trust from Allah. Protect them, one glance at a time.</p></div>`}
+function csv(){const q=s=>'"'+String(s).replace(/"/g,'""')+'"',h=['date','accidental','intentional_repeated','gaze_controlled','resisted','checklist_done','progress_pct',...JQ.map(q)];
+return[h.join(',')].concat(Object.keys(D).sort().map(k=>{const r=D[k];return[k,...r.c,r.k.filter(Boolean).length,Math.round(prog(k)*100),...r.j.map(q)].join(',')})).join('\n')}
+function cp(){const t=$('#csv');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){try{document.execCommand('copy')}catch(_){}}}
+function dl(){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv()],{type:'text/csv'}));a.download='gaze-guard.csv';a.click()}catch(e){}}
+function wipe(){D={};S=Object.assign(S,{start:TODAY,goalC:3,goalK:6,remind:false});sel=TODAY;panel='';save();render()}
+function rem(){if(S.remind){S.remind=false;save();render();return}try{Notification.requestPermission().then(p=>{S.remind=p=='granted';save();render()})}catch(e){S.remind=true;save();render()}}
+let lastN='';setInterval(()=>{if(!S.remind)return;const n=new Date(),t=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');if(t==S.time&&lastN!=TODAY+t){lastN=TODAY+t;try{new Notification('Gaze Guard',{body:'Your eyes are a trust from Allah. Take a moment to reflect on today.'})}catch(e){}}},20000);
+render();
+</script>
+</body>
+</html>
